@@ -1,0 +1,469 @@
+<dashboard version="2" theme="dark">
+    <label>Exports</label>
+    <description>Reports, files and bulk reads. A person who leaves often exports first.</description>
+    <definition><![CDATA[
+{
+  "title": "Exports",
+  "description": "Reports, files and bulk reads. A person who leaves often exports first.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/logons_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/logons",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/changes_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/exports_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/exports",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_08": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/icons/app_down.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_09": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Exports\nReports, files and bulk reads. A person who leaves often exports first.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.line",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColorsByField": {
+          "NetSuite": "#7AA2FF",
+          "Dynamics 365": "#2DD4BF",
+          "Oracle Fusion": "#F1813F",
+          "Odoo": "#C084FC",
+          "ERPNext": "#22D3EE",
+          "Dolibarr": "#94A3B8",
+          "Salesforce": "#F8BE34"
+        }
+      },
+      "dataSources": {
+        "primary": "time"
+      },
+      "title": "Exports"
+    },
+    "viz_11": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#B45309"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "who"
+      },
+      "title": "Rows by user"
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Product": {
+            "width": 130
+          },
+          "Type of record": {
+            "width": 200
+          },
+          "Last": {
+            "width": 150
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "list"
+      },
+      "title": "Exports",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`erp_events`\n| search product=$prod|s$\n| where event_class=\"data_access\"\n| fillnull value=\"-\" user src object object_category\n| fillnull value=0 rows\n| stats count as n sum(rows) as rows max(_time) as last by product user src object object_category",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "time": {
+      "type": "ds.search",
+      "name": "time",
+      "options": {
+        "query": "`erp_events`\n| search product=$prod|s$\n| where event_class=\"data_access\"\n| timechart count by product",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "who": {
+      "type": "ds.chain",
+      "name": "who",
+      "options": {
+        "extend": "base",
+        "query": "| stats sum(rows) as rows by user\n| sort 10 - rows\n| table user rows"
+      }
+    },
+    "list": {
+      "type": "ds.chain",
+      "name": "list",
+      "options": {
+        "extend": "base",
+        "query": "| sort 300 - rows, - n\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval obj=object\n| table user product obj object_category src n rows last\n| rename user AS \"User\", product AS \"Product\", obj AS \"Record\", object_category AS \"Type of record\", src AS \"Source\", n AS \"Events\", rows AS \"Rows\", last AS \"Last\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-7d@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    },
+    "in_prod": {
+      "type": "input.dropdown",
+      "title": "Product",
+      "options": {
+        "token": "prod",
+        "defaultValue": "*",
+        "items": [
+          {
+            "label": "All",
+            "value": "*"
+          },
+          {
+            "label": "NetSuite",
+            "value": "NetSuite"
+          },
+          {
+            "label": "Dynamics 365",
+            "value": "Dynamics 365"
+          },
+          {
+            "label": "Oracle Fusion",
+            "value": "Oracle Fusion"
+          },
+          {
+            "label": "Odoo",
+            "value": "Odoo"
+          },
+          {
+            "label": "ERPNext",
+            "value": "ERPNext"
+          },
+          {
+            "label": "Dolibarr",
+            "value": "Dolibarr"
+          },
+          {
+            "label": "Salesforce",
+            "value": "Salesforce"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "t": {
+          "value": "-7d@h"
+        },
+        "prod": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 994,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 524,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 650,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 690,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 166,
+          "w": 700,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 480,
+          "w": 1400,
+          "h": 480
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time",
+      "in_prod"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>

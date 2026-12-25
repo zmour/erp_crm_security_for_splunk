@@ -1,0 +1,509 @@
+<dashboard version="2" theme="dark">
+    <label>Logons</label>
+    <description>Failures, sources and users, for each product that reports its logons.</description>
+    <definition><![CDATA[
+{
+  "title": "Logons",
+  "description": "Failures, sources and users, for each product that reports its logons.",
+  "visualizations": {
+    "viz_01": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/overview_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_02": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/logons_on.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/logons",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_03": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/changes_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/changes",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_04": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/exports_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/exports",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_05": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/sources_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/sources",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_06": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/tabs/guide_off.svg",
+        "preserveAspectRatio": true
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/erp_crm_security_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "viz_07": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10
+      }
+    },
+    "viz_08": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/erp_crm_security_for_splunk/icons/app_key.svg",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_09": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Logons\nFailures, sources and users, for each product that reports its logons.",
+        "fontColor": "#E6E9EE",
+        "backgroundColor": "transparent",
+        "fontSize": "default"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.column",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "top",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "stackMode": "stacked",
+        "seriesColorsByField": {
+          "success": "#53A051",
+          "failure": "#DC4E41"
+        }
+      },
+      "dataSources": {
+        "primary": "res"
+      },
+      "title": "Results by product"
+    },
+    "viz_11": {
+      "type": "splunk.bar",
+      "options": {
+        "backgroundColor": "#171A20",
+        "legendDisplay": "off",
+        "xAxisTitleVisibility": "hide",
+        "yAxisTitleVisibility": "hide",
+        "showYMajorGridLines": true,
+        "seriesColors": [
+          "#B45309"
+        ],
+        "dataValuesDisplay": "all"
+      },
+      "dataSources": {
+        "primary": "who"
+      },
+      "title": "Users with the most failures"
+    },
+    "viz_12": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Product": {
+            "width": 130
+          },
+          "Last": {
+            "width": 150
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "spray"
+      },
+      "title": "Sources that fail with several users",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    },
+    "viz_13": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "#171A20",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(rowBg)",
+          "headerBackgroundColor": "#1F242D",
+          "headerColor": "#E6E9EE"
+        },
+        "columnFormat": {
+          "Product": {
+            "width": 130
+          },
+          "Last": {
+            "width": 150
+          }
+        },
+        "count": 10,
+        "showInternalFields": false,
+        "font": "proportional"
+      },
+      "dataSources": {
+        "primary": "many"
+      },
+      "title": "Users with several sources",
+      "context": {
+        "rowBg": [
+          "#171A20",
+          "#1A1E25"
+        ]
+      }
+    }
+  },
+  "dataSources": {
+    "base": {
+      "type": "ds.search",
+      "name": "base",
+      "options": {
+        "query": "`erp_events`\n| search product=$prod|s$\n| where event_class=\"authentication\"\n| fillnull value=\"-\" user src action\n| stats count as n max(_time) as last by product user src action",
+        "queryParameters": {
+          "earliest": "$t$",
+          "latest": "now"
+        }
+      }
+    },
+    "res": {
+      "type": "ds.chain",
+      "name": "res",
+      "options": {
+        "extend": "base",
+        "query": "| chart sum(n) over product by action"
+      }
+    },
+    "who": {
+      "type": "ds.chain",
+      "name": "who",
+      "options": {
+        "extend": "base",
+        "query": "| where action=\"failure\"\n| stats sum(n) as failures by user\n| sort 10 - failures\n| table user failures"
+      }
+    },
+    "spray": {
+      "type": "ds.chain",
+      "name": "spray",
+      "options": {
+        "extend": "base",
+        "query": "| where action=\"failure\" AND src!=\"-\"\n| stats dc(user) as users sum(n) as n max(last) as last by src product\n| sort 100 - users, - n\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| table src product users n last\n| rename src AS \"Source\", product AS \"Product\", users AS \"Users\", n AS \"Events\", last AS \"Last\""
+      }
+    },
+    "many": {
+      "type": "ds.chain",
+      "name": "many",
+      "options": {
+        "extend": "base",
+        "query": "| where action=\"success\" AND src!=\"-\"\n| stats dc(src) as sources values(src) as src sum(n) as n max(last) as last by user product\n| sort 100 - sources\n| eval last=strftime(last,\"%Y-%m-%d %H:%M\")\n| eval src=mvjoin(mvindex(src,0,4),\", \")\n| table user product sources src n last\n| rename user AS \"User\", product AS \"Product\", sources AS \"Sources\", src AS \"Source\", n AS \"Events\", last AS \"Last\""
+      }
+    }
+  },
+  "inputs": {
+    "in_time": {
+      "type": "input.dropdown",
+      "title": "Period",
+      "options": {
+        "token": "t",
+        "defaultValue": "-7d@h",
+        "items": [
+          {
+            "label": "Last 4 hours",
+            "value": "-4h@m"
+          },
+          {
+            "label": "Last 24 hours",
+            "value": "-24h@h"
+          },
+          {
+            "label": "Last 7 days",
+            "value": "-7d@h"
+          },
+          {
+            "label": "Last 30 days",
+            "value": "-30d@d"
+          }
+        ]
+      }
+    },
+    "in_prod": {
+      "type": "input.dropdown",
+      "title": "Product",
+      "options": {
+        "token": "prod",
+        "defaultValue": "*",
+        "items": [
+          {
+            "label": "All",
+            "value": "*"
+          },
+          {
+            "label": "NetSuite",
+            "value": "NetSuite"
+          },
+          {
+            "label": "Dynamics 365",
+            "value": "Dynamics 365"
+          },
+          {
+            "label": "Oracle Fusion",
+            "value": "Oracle Fusion"
+          },
+          {
+            "label": "Odoo",
+            "value": "Odoo"
+          },
+          {
+            "label": "ERPNext",
+            "value": "ERPNext"
+          },
+          {
+            "label": "Dolibarr",
+            "value": "Dolibarr"
+          },
+          {
+            "label": "Salesforce",
+            "value": "Salesforce"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "tokens": {
+      "default": {
+        "t": {
+          "value": "-7d@h"
+        },
+        "prod": {
+          "value": "*"
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 934,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "showTitleAndDescription": false
+    },
+    "structure": [
+      {
+        "item": "viz_01",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 14,
+          "w": 126,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_02",
+        "type": "block",
+        "position": {
+          "x": 154,
+          "y": 14,
+          "w": 110,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_03",
+        "type": "block",
+        "position": {
+          "x": 272,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_04",
+        "type": "block",
+        "position": {
+          "x": 398,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_05",
+        "type": "block",
+        "position": {
+          "x": 524,
+          "y": 14,
+          "w": 118,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_06",
+        "type": "block",
+        "position": {
+          "x": 650,
+          "y": 14,
+          "w": 102,
+          "h": 40
+        }
+      },
+      {
+        "item": "viz_07",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 66,
+          "w": 1400,
+          "h": 84
+        }
+      },
+      {
+        "item": "viz_08",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 80,
+          "w": 56,
+          "h": 56
+        }
+      },
+      {
+        "item": "viz_09",
+        "type": "block",
+        "position": {
+          "x": 104,
+          "y": 72,
+          "w": 1290,
+          "h": 74
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 166,
+          "w": 690,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 166,
+          "w": 700,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 20,
+          "y": 480,
+          "w": 690,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 480,
+          "w": 700,
+          "h": 420
+        }
+      }
+    ],
+    "globalInputs": [
+      "in_time",
+      "in_prod"
+    ]
+  }
+}
+    ]]></definition>
+    <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+    ]]></meta>
+</dashboard>
